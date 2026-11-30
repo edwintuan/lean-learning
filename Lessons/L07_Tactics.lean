@@ -90,16 +90,44 @@ theorem or_swap_tac (p q : Prop) (h : p ∨ q) : q ∨ p := by
 思考题（把回答写成注释）：
 写完 (a) 后在下面加一行 `#print my_imp_trans`。
 它和你在 L06 手写的那个表达式一样吗？
+Same
 -/
 
 -- (a) 蕴含可以传递
 theorem my_imp_trans (p q r : Prop) (hpq : p → q) (hqr : q → r) : p → r := by
-  sorry
+  intro hp
+  apply hqr
+  apply hpq
+  exact hp
 
+#print my_imp_trans
 -- (b) 「且」对「或」的分配律
 theorem my_and_or (p q r : Prop) (h : p ∧ (q ∨ r)) : (p ∧ q) ∨ (p ∧ r) := by
-  sorry
+  cases h.right with
+  | inl hq =>
+    left
+    constructor
+    . exact h.left
+    . exact hq
+  | inr hr =>
+    right
+    constructor
+    . exact h.left
+    . exact hr
+
 
 -- (c) 反过来
 theorem my_or_and (p q r : Prop) (h : (p ∧ q) ∨ (p ∧ r)) : p ∧ (q ∨ r) := by
-  sorry
+  constructor
+  . cases h with
+    | inl hpq =>
+      exact hpq.left
+    | inr hpr =>
+      exact hpr.left
+  . cases h with
+    | inl hpq =>
+      left
+      exact hpq.right
+    | inr hpr =>
+      right
+      exact hpr.right
