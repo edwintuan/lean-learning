@@ -26,7 +26,14 @@ Lean 没有另外一套「证明语言」。它把证明这件事翻译成了你
 -- `rfl` 是「x = x」的证明。Lean 会把两边都算出来，再看是不是同一个东西。
 
 theorem two_plus_two : 2 + 2 = 4 := rfl
-
+-- The class checker happens at :=, not theorem or rfl function
+-- rfl function return a value (but no information provided) with class of a=a
+-- Then class checker will check if a=a and 2+2=4 are in same class
+-- it inc. a kinda numerical checker, so 2+2=5 would not have a value (even)
+-- Fundamentally, if a prop have a value, it is true, if not, it is false.
+-- The value for a equation like 2+2=4 is rfl.
+-- Because rfl have been constructed successfully, thus we can say two_plus_two is true prop which have been verifed.
+#check @rfl String "Hi"
 #check two_plus_two      -- two_plus_two : 2 + 2 = 4
 
 -- 去掉下面这行开头的 `--`，读一读报错，再注释回去：
@@ -78,16 +85,19 @@ theorem my_or_swap (p q : Prop) (h : p ∨ q) : q ∨ p :=
 
 思考题（把回答写成注释）：
 (a) 的证明和你在 L02 写过的哪个函数是同一个东西？
+compose function, they both wrap the functions/theorems into one function or theorem, drop one middle parameter and just consider one input and output
 -/
 
 -- (a) 蕴含可以传递
 theorem my_imp_trans (p q r : Prop) (hpq : p → q) (hqr : q → r) : p → r :=
-  sorry
+  fun hp => hqr (hpq hp)
 
 -- (b) 「且」的括号可以挪
 theorem my_and_assoc (p q r : Prop) (h : (p ∧ q) ∧ r) : p ∧ (q ∧ r) :=
-  sorry
+  ⟨h.left.left, ⟨h.left.right, h.right⟩⟩
 
 -- (c) 「且」对「或」的分配律
 theorem my_and_or (p q r : Prop) (h : p ∧ (q ∨ r)) : (p ∧ q) ∨ (p ∧ r) :=
-  sorry
+  match h.right with
+  | .inl hq => .inl ⟨h.left , hq⟩
+  | .inr hr => .inr ⟨h.left , hr⟩

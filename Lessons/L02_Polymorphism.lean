@@ -29,8 +29,9 @@ def myId (α : Type) (x : α) : α := x
 #check (myId)            -- myId : (α : Type) → α → α
 
 -- ## 3. 隐式参数：花括号，让 Lean 自己推断
+def myId' {α : Type u} (x : α) : α := x
 
-def myId' {α : Type} (x : α) : α := x
+#check myId' Nat
 
 #eval myId' 5            -- 5       Lean 从 `5` 推出 α
 #eval myId' "hi"         -- "hi"

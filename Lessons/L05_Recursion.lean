@@ -74,10 +74,8 @@ def sumList (xs : List Nat) : Nat :=
 
 思考题（把回答写成注释）：
 假设 Lean 接受了第 4 节的 `bad`。那么 `bad 0` 满足什么等式？
-bad 0 = bad 1 = bad 2 = bad 3
 把它当成一个关于自然数的方程，能推出什么？
-bad=Constant?
-0=1=2=3?
+bad 0 = bad 0 + 1 → y = y + 1 → 0=1
 -/
 
 -- 在这里写你的定义 ↓
